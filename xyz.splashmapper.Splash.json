@@ -60,10 +60,9 @@
             "builddir": true,
             "sources": [
                 {
-                    "type": "git",
-                    "url": "git://liblo.git.sourceforge.net/gitroot/liblo/liblo",
-                    "tag": "0.36",
-                    "commit": "025f277275e6b81032a72dfb0b131adab80363e6"
+                    "type": "archive",
+                    "url": "https://sourceforge.net/projects/liblo/files/liblo/0.36/liblo-0.36.tar.gz",
+                    "sha256": "c08d14832e8dcf8f06840405824a4f9611a0cb3daed0198946326c740941c8b6"
                 }
             ]
         },
