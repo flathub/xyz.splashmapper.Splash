@@ -45,7 +45,7 @@
             "name": "websocketpp",
             "buildsystem": "cmake-ninja",
             "builddir": true,
-            "source": [
+            "sources": [
                 {
                     "type": "git",
                     "url": "https://github.com/cpprest-lts/websocketpp.git",
