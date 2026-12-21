@@ -36,8 +36,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://sourceforge.net/projects/asio/files/asio/1.28.2%20%28Stable%29/asio-1.28.2.tar.bz2",
-                    "sha256": "f1b83e0294f21c1a1972a58c2ac482be32ba5d52caebcc426f019da42ef8e990"
+                    "url": "https://sourceforge.net/projects/asio/files/asio/1.40.0%20%28Stable%29/asio-1.40.0.tar.bz2",
+                    "sha256": "e5a837381f48370cff194b926589da81582091f22676bf6f5f7c27ffd66abdfe"
                 }
             ]
         },
@@ -45,15 +45,25 @@
             "name": "websocketpp",
             "buildsystem": "cmake-ninja",
             "builddir": true,
-            "config-opts": [
-                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-            ],
+            "source": [
+                {
+                    "type": "git",
+                    "url": "https://github.com/cpprest-lts/websocketpp.git",
+                    "tag": "0.8.4+cpprest-lts",
+                    "commit": "c011de4608e8221412f2ea9be5d755a68a4e5e29"
+                }
+            ]
+        },
+        {
+            "name": "liblo",
+            "buildsystem": "autotools",
+            "builddir": true,
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/zaphoyd/websocketpp",
-                    "tag": "0.8.2",
-                    "commit": "56123c87598f8b1dd471be83ca841ceae07f95ba"
+                    "url": "git://liblo.git.sourceforge.net/gitroot/liblo/liblo",
+                    "tag": "0.36",
+                    "commit": "025f277275e6b81032a72dfb0b131adab80363e6"
                 }
             ]
         },
@@ -138,20 +148,20 @@
             ]
         },
         {
-            "name": "shmdata",
+            "name": "sh4lt",
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "config-opts": [
-                "-DWITH_PYTHON=OFF",
-                "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+                "-DSH4LT_WITH_PYTHON=OFF",
+                "-DCMAKE_BUILD_TYPE=Release"
             ],
             "sources": [
                 {
                     "type": "git",
                     "disable-submodules": true,
-                    "url": "https://gitlab.com/sat-mtl/tools/shmdata.git",
-                    "tag": "1.3.72",
-                    "commit": "96e044d1c6330e5fc9993cda2abc695a1dbc656e"
+                    "url": "https://gitlab.com/sh4lt/sh4lt.git",
+                    "tag": "0.3.4",
+                    "commit": "76ac7b5daa78602a5e9b9f80528cd0db91483a47"
                 }
             ]
         },
@@ -245,7 +255,9 @@
                         "_target_line=\"$(sed -n '/^__NDI_ARCHIVE_BEGIN__$/=' Install_NDI_SDK_v6_Linux.sh)\"",
                         "_target_line=\"$((_target_line + 1))\"",
                         "tail -n +\"$_target_line\" Install_NDI_SDK_v6_Linux.sh | tar -zxf - \"NDI SDK for Linux/lib/x86_64-linux-gnu/\" \"NDI SDK for Linux/lib/aarch64-rpi4-linux-gnueabi/\" \"NDI SDK for Linux/NDI SDK License Agreement.txt\" \"NDI SDK for Linux/licenses/libndi_licenses.txt\"",
-                        "install -D -m755 \"NDI SDK for Linux/lib/x86_64-linux-gnu/libndi.so.6\".*.* -t ./lib",
+                        "_cpuarch=\"$(lscpu | grep -E Architecture | awk '${print $2}')\"",
+                        "if [ $_cpuarch == \"x86_64\" ]; then install -D -m755 \"NDI SDK for Linux/lib/x86_64-linux-gnu/libndi.so.6\".*.* -t ./lib; fi",
+                        "if [ $_cpuarch == \"aarch64\" ]; then install -D -m755 \"NDI SDK for Linux/lib/aarch64-rpi4-linux-gnueabi/libndi.so.6\".*.* -t ./lib; fi",
                         "install -D -m644 \"NDI SDK for Linux/NDI SDK License Agreement.txt\" -t ./share/licenses",
                         "install -D -m644 \"NDI SDK for Linux/licenses/libndi_licenses.txt\" -t ./share/licenses",
                         "rm -rf \"NDI SDK for Linux\"",
@@ -268,10 +280,10 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://gitlab.com/splashmapper/splash/-/jobs/artifacts/0.12.6/raw/splash.tar.gz?job=package%3Afullsources",
+                    "url": "https://gitlab.com/splashmapper/splash/-/jobs/artifacts/0.13.0/raw/splash.tar.gz?job=package%3Afullsources",
                     "dest-filename": "splash.tar.gz",
                     "archive-type": "tar-gzip",
-                    "sha256": "76b50be15dd41ddc9c6327225c3f4c5f98e5ec706b5fb9ae82f8825905bea928"
+                    "sha256": "3b315777ccdc54485958b0f99a0cf3b71bd90ca5f45c3bfd6f4673d90533610a"
                 }
             ]
         },
